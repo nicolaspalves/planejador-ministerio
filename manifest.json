@@ -1,0 +1,22 @@
+{
+  "name": "Planejador de Ministério",
+  "short_name": "Ministério",
+  "description": "Organize seus dias e acompanhe sua meta mensal com tranquilidade.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F7F9",
+  "theme_color": "#4F46E5",
+  "icons": [
+    {
+      "src": "preview.png",
+      "sizes": "1200x630",
+      "type": "image/png"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%234F46E5'/%3E%3Crect x='116' y='132' width='280' height='260' rx='36' fill='none' stroke='white' stroke-width='28'/%3E%3Cline x1='116' y1='212' x2='396' y2='212' stroke='white' stroke-width='28'/%3E%3Cline x1='188' y1='96' x2='188' y2='156' stroke='white' stroke-width='28' stroke-linecap='round'/%3E%3Cline x1='324' y1='96' x2='324' y2='156' stroke='white' stroke-width='28' stroke-linecap='round'/%3E%3Cpolyline points='196,296 238,338 322,254' fill='none' stroke='white' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

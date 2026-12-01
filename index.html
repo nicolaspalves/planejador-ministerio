@@ -1,1134 +1,1451 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Planejador de Ministério</title>
-  <meta name="description" content="Organize seus dias, acompanhe sua meta (15h, 30h, 50h) e planeje seus meses com tranquilidade." />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Planejador de Ministério</title>
+<meta name="description" content="Organize seus dias e acompanhe sua meta mensal com tranquilidade.">
 
-  <!-- Open Graph / WhatsApp Preview -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Planejador de Ministério" />
-  <meta property="og:description" content="Organize seus dias livres, acompanhe sua meta (15h, 30h, 50h) e registre horas, créditos e estudos direto no celular." />
-  <meta property="og:image" content="/preview.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Planejador de Ministério" />
-  <meta name="twitter:description" content="Organize seus dias livres e acompanhe sua meta do mês com tranquilidade." />
-  <meta name="twitter:image" content="/preview.png" />
+<!-- Open Graph / WhatsApp Preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Planejador de Ministério">
+<meta property="og:description" content="Organize seus dias livres, acompanhe sua meta mensal (15h, 30h, 50h) e registre suas horas com facilidade.">
+<meta property="og:image" content="preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="preview.png">
 
-  <!-- PWA / Home Screen App Meta -->
-  <meta name="theme-color" content="#F6F7F9" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Ministério" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234F46E5'/%3E%3Crect x='24' y='28' width='52' height='48' rx='10' fill='none' stroke='white' stroke-width='6'/%3E%3Cline x1='24' y1='44' x2='76' y2='44' stroke='white' stroke-width='5'/%3E%3Cline x1='38' y1='20' x2='38' y2='34' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3Cline x1='62' y1='20' x2='62' y2='34' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234F46E5'/%3E%3Crect x='24' y='28' width='52' height='48' rx='10' fill='none' stroke='white' stroke-width='6'/%3E%3Cline x1='24' y1='44' x2='76' y2='44' stroke='white' stroke-width='5'/%3E%3Cline x1='38' y1='20' x2='38' y2='34' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3Cline x1='62' y1='20' x2='62' y2='34' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<!-- PWA / Tela Inicial -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4F46E5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ministério">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%234F46E5'/%3E%3Crect x='116' y='132' width='280' height='260' rx='36' fill='none' stroke='white' stroke-width='28'/%3E%3Cline x1='116' y1='212' x2='396' y2='212' stroke='white' stroke-width='28'/%3E%3Cline x1='188' y1='96' x2='188' y2='156' stroke='white' stroke-width='28' stroke-linecap='round'/%3E%3Cline x1='324' y1='96' x2='324' y2='156' stroke='white' stroke-width='28' stroke-linecap='round'/%3E%3Cpolyline points='196,296 238,338 322,254' fill='none' stroke='white' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
-  <style>
-    :root {
-      --bg: #F6F7F9;
-      --card: #FFFFFF;
-      --text: #0F172A;
-      --muted: #64748B;
-      --border: #E2E8F0;
-      --primary: #4F46E5;
-      --primary-soft: #EEF2FF;
-      --success: #059669;
-      --success-soft: #ECFDF5;
-      --warn-bg: #FFFBEB;
-      --warn-border: #FDE68A;
-      --warn-text: #92400E;
-      --radius: 20px;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      padding-bottom: 48px;
-    }
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 16px 16px 32px;
-    }
-    .wa-banner {
-      display: none;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: var(--warn-text);
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-size: 13px;
-      margin-bottom: 14px;
-      gap: 10px;
-      align-items: flex-start;
-    }
-    .wa-banner.show { display: flex; }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 16px;
-      padding: 4px 2px;
-    }
-    h1 {
-      font-size: 22px;
-      font-weight: 700;
-      margin: 0 0 4px;
-      letter-spacing: -0.02em;
-    }
-    .subtitle {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin: 0;
-    }
-    .header-actions {
-      display: flex;
-      gap: 8px;
-    }
-    .icon-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .icon-btn:active { transform: scale(0.96); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-    }
-    .month-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .month-title {
-      font-size: 16px;
-      font-weight: 700;
-      text-transform: capitalize;
-    }
-    .nav-arrow {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .goal-seg {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 14px;
-      gap: 4px;
-      margin-bottom: 14px;
-    }
-    .goal-btn {
-      border: none;
-      background: transparent;
-      padding: 8px 4px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .goal-btn.active {
-      background: var(--card);
-      color: var(--primary);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .stat-box {
-      background: var(--bg);
-      border-radius: 14px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-    .stat-label {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    .stat-val {
-      font-size: 17px;
-      font-weight: 700;
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-    .stat-val.primary { color: var(--primary); }
-    .stat-val.success { color: var(--success); }
-    .progress-track {
-      height: 8px;
-      background: var(--bg);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 99px;
-      width: 0%;
-      transition: width 0.3s ease, background 0.3s ease;
-    }
-    .progress-fill.done { background: var(--success); }
-    .sub-metrics {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .nw-reminder {
-      background: var(--primary-soft);
-      border: 1px solid #C7D2FE;
-      color: #3730A3;
-      border-radius: 16px;
-      padding: 12px 14px;
-      font-size: 13px;
-      margin-bottom: 14px;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-    .nw-reminder.done {
-      background: var(--success-soft);
-      border-color: #A7F3D0;
-      color: #065F46;
-    }
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .section-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin: 0;
-    }
-    .quick-pills {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-    .pill-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 99px;
-      cursor: pointer;
-    }
-    .pill-btn:active { background: var(--primary-soft); color: var(--primary); }
-    .weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .days-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-    }
-    .day-cell {
-      aspect-ratio: 1 / 1.15;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 3px 2px;
-      cursor: pointer;
-      position: relative;
-      user-select: none;
-    }
-    .day-cell.empty {
-      border: none;
-      background: transparent;
-      cursor: default;
-    }
-    .day-cell.planned {
-      background: var(--primary-soft);
-      border-color: #A5B4FC;
-      color: var(--primary);
-    }
-    .day-cell.logged {
-      background: var(--success-soft);
-      border-color: #6EE7B7;
-      color: var(--success);
-    }
-    .day-num {
-      font-size: 13.5px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-    .day-sub {
-      font-size: 9.5px;
-      font-weight: 700;
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-    .study-dot {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #F59E0B;
-    }
-    .legend {
-      display: flex;
-      gap: 14px;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-    .legend span { display: inline-flex; align-items: center; gap: 5px; }
-    .dot { width: 10px; height: 10px; border-radius: 4px; display: inline-block; }
-    .log-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .log-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-    }
-    .log-item.done {
-      background: var(--success-soft);
-      border-color: #A7F3D0;
-    }
-    .log-date {
-      font-size: 13.5px;
-      font-weight: 700;
-    }
-    .log-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .log-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--primary);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .log-item.done .log-btn {
-      color: var(--success);
-      border-color: #A7F3D0;
-    }
-    .extra-btn {
-      width: 100%;
-      margin-top: 10px;
-      padding: 11px;
-      border-radius: 12px;
-      border: 1px dashed #CBD5E1;
-      background: transparent;
-      color: var(--primary);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    textarea {
-      width: 100%;
-      min-height: 84px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      font-family: inherit;
-      font-size: 13.5px;
-      background: var(--bg);
-      color: var(--text);
-      resize: vertical;
-      margin-top: 8px;
-    }
-    textarea:focus { outline: 2px solid #C7D2FE; background: var(--card); }
-    .footer-tools {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 18px;
-    }
-    .tool-btn {
-      width: 100%;
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tool-btn.danger { color: #DC2626; }
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --surface-subtle: #F0F2F5;
+    --text-primary: #111827;
+    --text-secondary: #6B7280;
+    --text-muted: #9CA3AF;
+    --border: #E5E7EB;
+    --accent: #4F46E5;
+    --accent-soft: #EEF2FF;
+    --accent-border: #C7D2FE;
+    --success: #059669;
+    --success-soft: #ECFDF5;
+    --success-border: #A7F3D0;
+    --warning-bg: #FFFBEB;
+    --warning-border: #FDE68A;
+    --warning-text: #92400E;
+    --danger: #DC2626;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+  }
 
-    /* Bottom Sheet Modal */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
-    }
-    .overlay.open { display: flex; }
-    .sheet {
-      background: var(--card);
-      width: 100%;
-      max-width: 480px;
-      border-radius: 24px 24px 0 0;
-      padding: 20px 20px 28px;
-      animation: slideUp 0.2s ease;
-    }
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-    .sheet-handle {
-      width: 40px;
-      height: 4px;
-      background: #CBD5E1;
-      border-radius: 99px;
-      margin: 0 auto 14px;
-    }
-    .sheet h3 { margin: 0 0 14px; font-size: 17px; }
-    .field-group { margin-bottom: 14px; }
-    .field-label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .time-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    select, input[type="text"], input[type="number"] {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-size: 15px;
-      background: var(--bg);
-      color: var(--text);
-    }
-    .switch-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px;
-      background: var(--bg);
-      border-radius: 14px;
-      margin-bottom: 16px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .sheet-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #FFF;
-      border: none;
-      padding: 13px;
-      border-radius: 14px;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-secondary {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 13px;
-      border-radius: 14px;
-      font-size: 14.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0F172A;
-      color: #FFF;
-      padding: 10px 18px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s;
-      z-index: 99;
-    }
-    .toast.show { opacity: 1; }
-  </style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.45;
+    padding-bottom: 48px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .container {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* Banner WhatsApp */
+  .wa-banner {
+    display: none;
+    background: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+    color: var(--warning-text);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .wa-banner.show { display: flex; }
+  .wa-banner-close {
+    background: none;
+    border: none;
+    color: var(--warning-text);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+    opacity: 0.7;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 18px;
+    padding-top: 4px;
+  }
+  .header-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .header-subtitle {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+  }
+  .icon-btn:active { transform: scale(0.95); background: var(--surface-subtle); }
+  .icon-btn.highlight {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+  }
+
+  /* Segmented Goal Selector */
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--surface-subtle);
+    padding: 4px;
+    border-radius: var(--radius-md);
+    gap: 4px;
+    margin-bottom: 18px;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    padding: 9px 4px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--text-primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Stats Row */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    padding: 11px 10px;
+    text-align: center;
+  }
+  .stat-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+  .stat-value.accent { color: var(--accent); }
+  .stat-value.success { color: var(--success); }
+  .stat-label {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  /* Progress Bar */
+  .progress-wrap {
+    margin-bottom: 12px;
+  }
+  .progress-track {
+    height: 8px;
+    background: var(--surface-subtle);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+    width: 0%;
+    transition: width 0.3s ease, background-color 0.3s ease;
+  }
+  .progress-fill.done { background: var(--success); }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+  }
+
+  /* NW Publisher Reminder */
+  .reminder-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: #3730A3;
+    border-radius: var(--radius-md);
+    padding: 11px 13px;
+    font-size: 12.5px;
+    transition: all 0.25s ease;
+  }
+  .reminder-box.done {
+    background: var(--success-soft);
+    border-color: var(--success-border);
+    color: #065F46;
+  }
+  .reminder-icon {
+    flex-shrink: 0;
+    display: flex;
+  }
+
+  /* Month Navigator */
+  .month-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .month-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .nav-arrows {
+    display: flex;
+    gap: 6px;
+  }
+  .arrow-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .arrow-btn:active { background: var(--surface-subtle); }
+
+  /* Quick Presets */
+  .presets {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .preset-chip {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 11px;
+    border-radius: 99px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .preset-chip:active { background: var(--surface-subtle); color: var(--text-primary); }
+
+  /* Calendar Grid */
+  .weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+  }
+  .cal-cell {
+    aspect-ratio: 1 / 1.12;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    padding: 2px;
+    transition: all 0.12s ease;
+  }
+  .cal-cell.empty {
+    background: transparent;
+    cursor: default;
+  }
+  .cal-cell.planned {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+  .cal-cell.completed {
+    background: var(--success-soft);
+    border-color: var(--success-border);
+  }
+  .cal-day-num {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.1;
+  }
+  .cal-cell.planned .cal-day-num { color: var(--accent); }
+  .cal-cell.completed .cal-day-num { color: var(--success); }
+  .cal-sub {
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 2px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .cal-cell.completed .cal-sub { color: var(--success); }
+  .study-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: absolute;
+    top: 4px;
+    right: 4px;
+  }
+  .cal-cell.completed .study-dot { background: var(--success); }
+
+  .cal-hint {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  /* Day List */
+  .day-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .day-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 13px;
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+  }
+  .day-row.completed {
+    background: var(--success-soft);
+    border-color: var(--success-border);
+  }
+  .day-info-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .day-info-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 1px;
+  }
+  .badge-study {
+    font-size: 10.5px;
+    font-weight: 600;
+    background: var(--surface);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+  .day-row.completed .badge-study {
+    color: var(--success);
+    border-color: var(--success-border);
+  }
+  .log-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .day-row.completed .log-btn {
+    color: var(--success);
+    border-color: var(--success-border);
+  }
+  .extra-day-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px;
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .extra-day-btn:active { background: var(--bg); }
+
+  /* Notes */
+  .notes-area {
+    width: 100%;
+    min-height: 76px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    padding: 11px 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--text-primary);
+    resize: vertical;
+    outline: none;
+  }
+  .notes-area:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+
+  /* Footer Tools */
+  .footer-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .footer-btn {
+    width: 100%;
+    padding: 11px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .footer-btn.danger {
+    color: var(--danger);
+    border-color: transparent;
+    background: transparent;
+    font-weight: 500;
+  }
+
+  /* Bottom Sheet Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.45);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+    padding: 12px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .sheet {
+    background: var(--surface);
+    width: 100%;
+    max-width: 440px;
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+    animation: slideUp 0.2s ease-out;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(24px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .sheet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .sheet-title {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .close-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .field-group { margin-bottom: 14px; }
+  .field-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+  .time-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .num-input, .text-input {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    outline: none;
+  }
+  .num-input:focus, .text-input:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+  .input-suffix {
+    position: absolute;
+    right: 12px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    pointer-events: none;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+    cursor: pointer;
+  }
+  .toggle-row span {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .toggle-row input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 13px;
+    border-radius: var(--radius-md);
+    border: none;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-primary:active { opacity: 0.9; }
+
+  .btn-secondary-danger {
+    width: 100%;
+    padding: 11px;
+    margin-top: 8px;
+    border-radius: var(--radius-md);
+    border: none;
+    background: transparent;
+    color: var(--danger);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .install-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--text-primary);
+  }
+  .install-step-card {
+    background: var(--bg);
+    padding: 12px;
+    border-radius: var(--radius-md);
+  }
+  .install-step-card strong {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 13.5px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #111827;
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    transition: all 0.25s ease;
+    z-index: 100;
+    white-space: nowrap;
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <!-- WhatsApp In-App Browser Banner -->
-    <div id="waBanner" class="wa-banner">
-      <span>⚠️</span>
-      <div>
-        <strong>Você abriu dentro do WhatsApp.</strong> Toque nos <strong>3 pontinhos (⋮)</strong> acima e escolha <strong>"Abrir no Chrome / Safari"</strong> para que suas anotações fiquem sempre salvas.
+
+<div class="container">
+  <!-- Banner Navegador Interno WhatsApp -->
+  <div id="waBanner" class="wa-banner">
+    <div style="flex:1">
+      <strong>Dica para não perder seus dados:</strong> Toque nos <strong>3 pontinhos (⋮)</strong> no canto da tela e escolha <strong>"Abrir no Chrome / Safari"</strong> antes de preencher.
+    </div>
+    <button class="wa-banner-close" onclick="dismissWaBanner()" aria-label="Fechar">&times;</button>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="header">
+    <div>
+      <h1 id="appTitle" class="header-title">Planejador de Ministério</h1>
+      <p id="appSubtitle" class="header-subtitle">Organize seus dias e acompanhe sua meta com tranquilidade</p>
+    </div>
+    <div class="header-actions">
+      <button id="installHeaderBtn" class="icon-btn" onclick="handleInstallClick()" title="Adicionar à tela inicial" aria-label="Adicionar à tela inicial">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      </button>
+      <button class="icon-btn" onclick="openHeaderModal()" title="Personalizar título" aria-label="Personalizar título">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Cartão de Meta e Progresso -->
+  <section class="card">
+    <div class="section-label">Meta do Mês</div>
+    <div class="segmented" id="goalSelector">
+      <button class="seg-btn active" data-goal="15" onclick="selectGoal(15)">15h</button>
+      <button class="seg-btn" data-goal="30" onclick="selectGoal(30)">30h</button>
+      <button class="seg-btn" data-goal="50" onclick="selectGoal(50)">50h</button>
+      <button class="seg-btn" data-goal="custom" onclick="openCustomGoalModal()">Outra</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div id="statDone" class="stat-value success">0h</div>
+        <div class="stat-label">Realizado</div>
+      </div>
+      <div class="stat-box">
+        <div id="statRemaining" class="stat-value">15h</div>
+        <div class="stat-label">Falta</div>
+      </div>
+      <div class="stat-box">
+        <div id="statDaily" class="stat-value accent">—</div>
+        <div class="stat-label">Média / dia</div>
       </div>
     </div>
 
-    <header>
-      <div>
-        <h1 id="appTitle">Planejador de Ministério</h1>
-        <p id="appSubtitle" class="subtitle">Organize seus dias e acompanhe sua meta com tranquilidade</p>
-      </div>
-      <div class="header-actions">
-        <button class="icon-btn" onclick="openInstallModal()" title="Instalar na tela inicial">📲</button>
-        <button class="icon-btn" onclick="openTitleModal()" title="Personalizar título">✏️</button>
-      </div>
-    </header>
-
-    <!-- Month & Goal Card -->
-    <div class="card">
-      <div class="month-nav">
-        <button class="nav-arrow" onclick="changeMonth(-1)">‹</button>
-        <div id="monthLabel" class="month-title">Dezembro 2026</div>
-        <button class="nav-arrow" onclick="changeMonth(1)">›</button>
-      </div>
-
-      <div class="goal-seg">
-        <button class="goal-btn" data-goal="15" onclick="setGoal(15)">15h</button>
-        <button class="goal-btn" data-goal="30" onclick="setGoal(30)">30h</button>
-        <button class="goal-btn" data-goal="50" onclick="setGoal(50)">50h</button>
-        <button class="goal-btn" data-goal="custom" onclick="promptCustomGoal()">Outra</button>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-label">Meta</div>
-          <div id="statGoal" class="stat-val">15h</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Realizado</div>
-          <div id="statDone" class="stat-val primary">0h</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Falta</div>
-          <div id="statLeft" class="stat-val">15h</div>
-        </div>
-      </div>
-
+    <div class="progress-wrap">
       <div class="progress-track">
         <div id="progressFill" class="progress-fill"></div>
       </div>
-
-      <div class="sub-metrics">
-        <span id="breakdownText">Campo: 0h • Crédito: 0h</span>
-        <span id="studiesText">Estudos: 0 dia(s)</span>
+      <div class="progress-meta">
+        <span id="progressBreakdown">0% concluído</span>
+        <span id="studiesSummary"></span>
       </div>
     </div>
 
-    <!-- NW Publisher Reminder -->
-    <div id="nwReminder" class="nw-reminder">
-      <span>📋</span>
-      <div id="nwReminderText">
-        <strong>Lembrete de fim de mês:</strong> Ao encerrar o mês, lembre-se de enviar seu relatório pelo aplicativo <strong>NW Publisher</strong>.
+    <div id="reminderBox" class="reminder-box">
+      <span class="reminder-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <span id="reminderText">Lembrete de fim de mês: envie seu relatório pelo aplicativo <strong>NW Publisher</strong>.</span>
+    </div>
+  </section>
+
+  <!-- Cartão do Calendário -->
+  <section class="card">
+    <div class="month-nav">
+      <span id="monthTitle" class="month-title">Dezembro 2026</span>
+      <div class="nav-arrows">
+        <button class="arrow-btn" onclick="changeMonth(-1)" aria-label="Mês anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="arrow-btn" onclick="changeMonth(1)" aria-label="Próximo mês">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </div>
     </div>
 
-    <!-- Interactive Calendar -->
-    <div class="card">
-      <div class="cal-header">
-        <h2 class="section-title">1. Toque nos dias em que pretende sair</h2>
-      </div>
-      <div class="quick-pills">
-        <button class="pill-btn" onclick="selectWeekends('both')">Sábados e Domingos</button>
-        <button class="pill-btn" onclick="selectWeekends('sat')">Só Sábados</button>
-        <button class="pill-btn" onclick="selectWeekends('sun')">Só Domingos</button>
-      </div>
-
-      <div class="weekdays">
-        <div>DOM</div><div>SEG</div><div>TER</div><div>QUA</div><div>QUI</div><div>SEX</div><div>SÁB</div>
-      </div>
-      <div id="daysGrid" class="days-grid"></div>
-
-      <div class="legend">
-        <span><i class="dot" style="background:#EEF2FF;border:1px solid #A5B4FC"></i> Planejado</span>
-        <span><i class="dot" style="background:#ECFDF5;border:1px solid #6EE7B7"></i> Registrado</span>
-        <span><i class="dot" style="background:#F59E0B;border-radius:50%"></i> Estudo bíblico</span>
-      </div>
+    <div class="presets">
+      <button class="preset-chip" onclick="applyPreset('weekends')">Sábados e Domingos</button>
+      <button class="preset-chip" onclick="applyPreset('saturdays')">Só Sábados</button>
+      <button class="preset-chip" onclick="applyPreset('clearPlanned')">Desmarcar livres</button>
     </div>
 
-    <!-- Daily Log List -->
-    <div class="card">
-      <h2 class="section-title">2. Registre suas horas feitas</h2>
-      <div id="logList" class="log-list"></div>
-      <button class="extra-btn" onclick="openExtraDayModal()">+ Registrar horas em um dia não marcado</button>
+    <div class="weekdays">
+      <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
     </div>
+    <div id="calendarGrid" class="cal-grid"></div>
+    <p class="cal-hint">Toque nos dias em que você pretende sair no ministério</p>
+  </section>
 
-    <!-- Monthly Notes -->
-    <div class="card">
-      <h2 class="section-title">Observações do mês</h2>
-      <textarea id="monthNotes" placeholder="Anote aqui revisitas, combinações de saída ou lembretes pessoais..." oninput="saveNotes()"></textarea>
-    </div>
+  <!-- Programação e Registros -->
+  <section class="card">
+    <div class="section-label">Dias Selecionados e Registros</div>
+    <div id="dayList" class="day-list"></div>
+    <button class="extra-day-btn" onclick="openExtraDayModal()">+ Registrar saída em dia avulso</button>
+  </section>
 
-    <!-- Footer Tools -->
-    <div class="footer-tools">
-      <button class="tool-btn" onclick="copyBackupLink()">📋 Copiar Link de Backup (Salvar Progresso)</button>
-      <button class="tool-btn danger" onclick="clearCurrentMonth()">🗑️ Zerar apenas este mês</button>
-    </div>
+  <!-- Observações -->
+  <section class="card">
+    <div class="section-label">Observações do Mês</div>
+    <textarea id="monthNotes" class="notes-area" placeholder="Anote revisitas, combinações ou lembretes deste mês..." oninput="saveNotes()"></textarea>
+  </section>
+
+  <!-- Rodapé -->
+  <div class="footer-tools">
+    <button class="footer-btn" onclick="copyBackupLink()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Copiar link de backup dos meus dados
+    </button>
+    <button class="footer-btn danger" onclick="resetCurrentMonth()">Zerar apenas este mês</button>
   </div>
+</div>
 
-  <!-- Log Day Modal -->
-  <div id="logModal" class="overlay" onclick="closeOnOverlay(event, 'logModal')">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <h3 id="logModalTitle">Dia 1</h3>
+<!-- Modal Registrar Horas -->
+<div id="logModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'logModal')">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h3 id="logModalTitle" class="sheet-title">Registrar Dia 1</h3>
+      <button class="close-btn" onclick="closeModal('logModal')">&times;</button>
+    </div>
 
-      <div class="field-group">
-        <label class="field-label">Horas de Campo</label>
-        <div class="time-inputs">
-          <select id="fieldHours"></select>
-          <select id="fieldMins"></select>
+    <div id="extraDayPickerWrap" class="field-group" style="display:none;">
+      <label class="field-label">Dia do mês</label>
+      <input type="number" id="extraDayInput" class="num-input" min="1" max="31" value="1">
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Ministério de Campo</label>
+      <div class="time-inputs">
+        <div class="input-wrap">
+          <input type="number" id="fieldHours" class="num-input" min="0" max="24" placeholder="0">
+          <span class="input-suffix">horas</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="fieldMins" class="num-input" min="0" max="59" placeholder="0">
+          <span class="input-suffix">min</span>
         </div>
       </div>
+    </div>
 
-      <div class="field-group">
-        <label class="field-label">Crédito de Horas (Betel / Projetos aprovados)</label>
-        <div class="time-inputs">
-          <select id="creditHours"></select>
-          <select id="creditMins"></select>
+    <div class="field-group">
+      <label class="field-label">Crédito de Horas (Betel / projetos aprovados)</label>
+      <div class="time-inputs">
+        <div class="input-wrap">
+          <input type="number" id="creditHours" class="num-input" min="0" max="24" placeholder="0">
+          <span class="input-suffix">horas</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="creditMins" class="num-input" min="0" max="59" placeholder="0">
+          <span class="input-suffix">min</span>
         </div>
       </div>
+    </div>
 
-      <label class="switch-row">
-        <span>📖 Dirigi estudo bíblico neste dia</span>
-        <input type="checkbox" id="studyCheck" style="width:20px;height:20px;accent-color:#4F46E5" />
-      </label>
+    <label class="toggle-row">
+      <span>Dirigi estudo bíblico neste dia</span>
+      <input type="checkbox" id="studyCheck">
+    </label>
 
-      <div class="sheet-actions">
-        <button class="btn-secondary" onclick="clearDayLog()">Limpar dia</button>
-        <button class="btn-primary" onclick="saveDayLog()">Salvar</button>
+    <button class="btn-primary" onclick="saveDayLog()">Salvar Registro</button>
+    <button id="clearLogBtn" class="btn-secondary-danger" onclick="clearDayLog()">Remover horas deste dia</button>
+  </div>
+</div>
+
+<!-- Modal Meta Personalizada -->
+<div id="customGoalModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'customGoalModal')">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h3 class="sheet-title">Meta Personalizada</h3>
+      <button class="close-btn" onclick="closeModal('customGoalModal')">&times;</button>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Quantas horas deseja alcançar neste mês?</label>
+      <div class="input-wrap">
+        <input type="number" id="customGoalInput" class="num-input" min="1" max="300" placeholder="Ex: 20">
+        <span class="input-suffix">horas</span>
       </div>
     </div>
+    <button class="btn-primary" onclick="saveCustomGoal()">Aplicar Meta</button>
   </div>
+</div>
 
-  <!-- Extra Day Picker Modal -->
-  <div id="extraModal" class="overlay" onclick="closeOnOverlay(event, 'extraModal')">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <h3>Escolher dia do mês</h3>
-      <div class="field-group">
-        <label class="field-label">Selecione o dia para registrar horas</label>
-        <select id="extraDaySelect"></select>
-      </div>
-      <div class="sheet-actions">
-        <button class="btn-secondary" onclick="closeModal('extraModal')">Cancelar</button>
-        <button class="btn-primary" onclick="confirmExtraDay()">Continuar</button>
-      </div>
+<!-- Modal Personalizar Título -->
+<div id="headerModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'headerModal')">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h3 class="sheet-title">Personalizar Cabeçalho</h3>
+      <button class="close-btn" onclick="closeModal('headerModal')">&times;</button>
     </div>
-  </div>
-
-  <!-- Customize Title Modal -->
-  <div id="titleModal" class="overlay" onclick="closeOnOverlay(event, 'titleModal')">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <h3>Personalizar cabeçalho</h3>
-      <div class="field-group">
-        <label class="field-label">Título</label>
-        <input type="text" id="inputTitle" />
-      </div>
-      <div class="field-group">
-        <label class="field-label">Subtítulo / Recado</label>
-        <input type="text" id="inputSubtitle" />
-      </div>
-      <div class="sheet-actions">
-        <button class="btn-secondary" onclick="closeModal('titleModal')">Cancelar</button>
-        <button class="btn-primary" onclick="saveHeader()">Salvar</button>
-      </div>
+    <div class="field-group">
+      <label class="field-label">Título</label>
+      <input type="text" id="editTitleInput" class="text-input">
     </div>
+    <div class="field-group">
+      <label class="field-label">Subtítulo ou recado</label>
+      <input type="text" id="editSubtitleInput" class="text-input">
+    </div>
+    <button class="btn-primary" onclick="saveHeaderSettings()">Salvar Alterações</button>
   </div>
+</div>
 
-  <!-- Install App Instructions Modal -->
-  <div id="installModal" class="overlay" onclick="closeOnOverlay(event, 'installModal')">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <h3>Adicionar à Tela Inicial</h3>
-      <p style="font-size:14px;color:var(--muted);margin-top:0">
-        Salve o planejador como um aplicativo no seu celular para abrir com 1 toque todos os meses:
+<!-- Modal Instalar na Tela Inicial -->
+<div id="installModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'installModal')">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h3 class="sheet-title">Adicionar à Tela Inicial</h3>
+      <button class="close-btn" onclick="closeModal('installModal')">&times;</button>
+    </div>
+
+    <div id="nativeInstallSection" style="display:none; margin-bottom: 16px;">
+      <p style="font-size:14px; color:var(--text-secondary); margin-bottom:12px;">
+        Instale o planejador como um atalho direto na tela inicial do seu celular para abrir com um toque:
       </p>
-      <div style="background:var(--bg);padding:12px 14px;border-radius:14px;font-size:13.5px;margin-bottom:10px">
-        <strong>Android (Chrome):</strong> Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito e escolha <strong>"Adicionar à tela inicial"</strong>.
-      </div>
-      <div style="background:var(--bg);padding:12px 14px;border-radius:14px;font-size:13.5px;margin-bottom:16px">
-        <strong>iPhone (Safari):</strong> Toque no botão <strong>Compartilhar (⬆️)</strong> na barra inferior e escolha <strong>"Adicionar à Tela de Início"</strong>.
-      </div>
-      <button class="btn-primary" style="width:100%" onclick="closeModal('installModal')">Entendi</button>
+      <button class="btn-primary" onclick="triggerNativeInstall()">Instalar agora na Tela Inicial</button>
     </div>
+
+    <div id="manualInstallSteps" class="install-steps">
+      <div class="install-step-card">
+        <strong>No Android (Chrome / Edge):</strong>
+        Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito e escolha <strong>"Adicionar à tela inicial"</strong> ou <strong>"Instalar aplicativo"</strong>.
+      </div>
+      <div class="install-step-card">
+        <strong>No iPhone (Safari):</strong>
+        Toque no ícone de <strong>Compartilhar</strong> (quadrado com seta para cima na barra inferior) e selecione <strong>"Adicionar à Tela de Início"</strong>.
+      </div>
+    </div>
+
+    <button class="footer-btn" onclick="closeModal('installModal')">Entendi</button>
   </div>
+</div>
 
-  <div id="toast" class="toast">Salvo!</div>
+<div id="toast" class="toast"></div>
 
-  <script>
-    const STORAGE_KEY = 'planejador_ministerio_v1';
-    const MONTHS_PT = [
-      'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
-      'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
-    ];
-    const WEEKDAYS_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+<script>
+  const STORAGE_KEY = 'ministry_planner_v5';
+  const MONTHS_PT = [
+    'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+    'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+  ];
+  const WEEKDAYS_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
-    let now = new Date();
-    let currentYear = now.getFullYear();
-    let currentMonth = now.getMonth(); // 0-11
-    let activeDay = null;
+  let state = {
+    title: 'Planejador de Ministério',
+    subtitle: 'Organize seus dias e acompanhe sua meta com tranquilidade',
+    months: {}
+  };
 
-    let state = {
-      title: 'Planejador de Ministério',
-      subtitle: 'Organize seus dias e acompanhe sua meta com tranquilidade',
-      months: {}
-    };
+  const now = new Date();
+  let currentYear = now.getFullYear();
+  let currentMonth = now.getMonth();
+  let activeLogDay = null;
+  let isExtraDayMode = false;
+  let deferredInstallPrompt = null;
 
-    function loadState() {
-      // Check URL hash backup first
-      if (window.location.hash && window.location.hash.startsWith('#backup=')) {
-        try {
-          const raw = decodeURIComponent(window.location.hash.slice(8));
-          const parsed = JSON.parse(atob(raw));
-          if (parsed && parsed.months) {
-            state = parsed;
-            saveState();
-            history.replaceState(null, '', window.location.pathname + window.location.search);
-            showToast('Backup restaurado com sucesso!');
-            return;
-          }
-        } catch (e) {}
-      }
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) state = JSON.parse(saved);
-      } catch (e) {}
-    }
+  // Captura prompt de instalação nativa (Android / Chrome / Edge)
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const btn = document.getElementById('installHeaderBtn');
+    if (btn) btn.classList.add('highlight');
+  });
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
-    }
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    const btn = document.getElementById('installHeaderBtn');
+    if (btn) btn.classList.remove('highlight');
+    closeModal('installModal');
+    showToast('Adicionado à tela inicial!');
+  });
 
-    function getMonthKey() {
-      return `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
-    }
-
-    function getMonthData() {
-      const key = getMonthKey();
-      if (!state.months[key]) {
-        state.months[key] = {
-          goalMins: 15 * 60,
-          plannedDays: [],
-          logs: {}, // day: { fieldMins, creditMins, study }
-          notes: ''
-        };
-      }
-      return state.months[key];
-    }
-
-    function fmtMins(mins) {
-      mins = Math.max(0, Math.round(mins));
-      const h = Math.floor(mins / 60);
-      const m = mins % 60;
-      if (m === 0) return `${h}h`;
-      return `${h}h${String(m).padStart(2, '0')}`;
-    }
-
-    function populateTimeSelects() {
-      const fh = document.getElementById('fieldHours');
-      const ch = document.getElementById('creditHours');
-      const fm = document.getElementById('fieldMins');
-      const cm = document.getElementById('creditMins');
-      for (let h = 0; h <= 24; h++) {
-        fh.innerHTML += `<option value="${h}">${h} hora(s)</option>`;
-        ch.innerHTML += `<option value="${h}">${h} hora(s)</option>`;
-      }
-      for (let m = 0; m < 60; m += 5) {
-        fm.innerHTML += `<option value="${m}">${String(m).padStart(2, '0')} min</option>`;
-        cm.innerHTML += `<option value="${m}">${String(m).padStart(2, '0')} min</option>`;
-      }
-    }
-
-    function checkInAppBrowser() {
-      const ua = navigator.userAgent || '';
-      if (/WhatsApp|FBAN|FBAV|Instagram/i.test(ua)) {
-        document.getElementById('waBanner').classList.add('show');
-      }
-    }
-
-    function changeMonth(delta) {
-      currentMonth += delta;
-      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
-      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
-      render();
-    }
-
-    function setGoal(hours) {
-      const md = getMonthData();
-      md.goalMins = Math.round(hours * 60);
-      saveState();
-      render();
-    }
-
-    function promptCustomGoal() {
-      const val = prompt('Digite sua meta de horas para este mês (ex: 20 ou 62.5):');
-      if (!val) return;
-      const num = parseFloat(val.replace(',', '.'));
-      if (!isNaN(num) && num > 0) {
-        setGoal(num);
-      }
-    }
-
-    function toggleDay(day) {
-      const md = getMonthData();
-      const idx = md.plannedDays.indexOf(day);
-      if (idx >= 0) {
-        md.plannedDays.splice(idx, 1);
-      } else {
-        md.plannedDays.push(day);
-        md.plannedDays.sort((a, b) => a - b);
-      }
-      saveState();
-      render();
-    }
-
-    function selectWeekends(type) {
-      const md = getMonthData();
-      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-      const picked = [];
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dow = new Date(currentYear, currentMonth, d).getDay();
-        if (type === 'both' && (dow === 0 || dow === 6)) picked.push(d);
-        if (type === 'sat' && dow === 6) picked.push(d);
-        if (type === 'sun' && dow === 0) picked.push(d);
-      }
-      md.plannedDays = picked;
-      saveState();
-      render();
-    }
-
-    function openLogModal(day) {
-      activeDay = day;
-      const md = getMonthData();
-      const entry = md.logs[day] || { fieldMins: 0, creditMins: 0, study: false };
-      const dow = WEEKDAYS_SHORT[new Date(currentYear, currentMonth, day).getDay()];
-      document.getElementById('logModalTitle').textContent = `Dia ${day} (${dow})`;
-
-      document.getElementById('fieldHours').value = Math.floor(entry.fieldMins / 60);
-      document.getElementById('fieldMins').value = Math.floor((entry.fieldMins % 60) / 5) * 5;
-      document.getElementById('creditHours').value = Math.floor(entry.creditMins / 60);
-      document.getElementById('creditMins').value = Math.floor((entry.creditMins % 60) / 5) * 5;
-      document.getElementById('studyCheck').checked = !!entry.study;
-
-      document.getElementById('logModal').classList.add('open');
-    }
-
-    function saveDayLog() {
-      if (!activeDay) return;
-      const md = getMonthData();
-      const fMins = parseInt(document.getElementById('fieldHours').value) * 60 + parseInt(document.getElementById('fieldMins').value);
-      const cMins = parseInt(document.getElementById('creditHours').value) * 60 + parseInt(document.getElementById('creditMins').value);
-      const study = document.getElementById('studyCheck').checked;
-
-      if (fMins === 0 && cMins === 0 && !study) {
-        delete md.logs[activeDay];
-      } else {
-        md.logs[activeDay] = { fieldMins: fMins, creditMins: cMins, study };
-      }
-      saveState();
-      closeModal('logModal');
-      render();
-      showToast('Registro salvo!');
-    }
-
-    function clearDayLog() {
-      if (!activeDay) return;
-      const md = getMonthData();
-      delete md.logs[activeDay];
-      saveState();
-      closeModal('logModal');
-      render();
-      showToast('Dia limpo');
-    }
-
-    function openExtraDayModal() {
-      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-      const sel = document.getElementById('extraDaySelect');
-      sel.innerHTML = '';
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dow = WEEKDAYS_SHORT[new Date(currentYear, currentMonth, d).getDay()];
-        sel.innerHTML += `<option value="${d}">Dia ${d} (${dow})</option>`;
-      }
-      document.getElementById('extraModal').classList.add('open');
-    }
-
-    function confirmExtraDay() {
-      const d = parseInt(document.getElementById('extraDaySelect').value);
-      closeModal('extraModal');
-      openLogModal(d);
-    }
-
-    function saveNotes() {
-      const md = getMonthData();
-      md.notes = document.getElementById('monthNotes').value;
-      saveState();
-    }
-
-    function openTitleModal() {
-      document.getElementById('inputTitle').value = state.title;
-      document.getElementById('inputSubtitle').value = state.subtitle;
-      document.getElementById('titleModal').classList.add('open');
-    }
-
-    function saveHeader() {
-      const t = document.getElementById('inputTitle').value.trim();
-      const s = document.getElementById('inputSubtitle').value.trim();
-      if (t) state.title = t;
-      state.subtitle = s;
-      saveState();
-      closeModal('titleModal');
-      render();
-    }
-
-    function openInstallModal() {
+  function handleInstallClick() {
+    if (deferredInstallPrompt) {
+      triggerNativeInstall();
+    } else {
+      document.getElementById('nativeInstallSection').style.display = 'none';
       document.getElementById('installModal').classList.add('open');
     }
+  }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
+  async function triggerNativeInstall() {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    if (outcome === 'accepted') {
+      deferredInstallPrompt = null;
     }
+  }
 
-    function closeOnOverlay(e, id) {
-      if (e.target.id === id) closeModal(id);
+  function detectInAppBrowser() {
+    const ua = navigator.userAgent || navigator.vendor || window.opera;
+    const isWhatsApp = /WhatsApp/i.test(ua);
+    const isInstagramOrFB = /FBAN|FBAV|Instagram/i.test(ua);
+    if ((isWhatsApp || isInstagramOrFB) && !sessionStorage.getItem('wa_dismissed')) {
+      document.getElementById('waBanner').classList.add('show');
     }
+  }
 
-    function copyBackupLink() {
+  function dismissWaBanner() {
+    document.getElementById('waBanner').classList.remove('show');
+    sessionStorage.setItem('wa_dismissed', '1');
+  }
+
+  function loadState() {
+    // Verifica backup na URL (?backup=...)
+    const params = new URLSearchParams(window.location.search);
+    const backupParam = params.get('backup');
+    if (backupParam) {
       try {
-        const encoded = encodeURIComponent(btoa(JSON.stringify(state)));
-        const url = `${window.location.origin}${window.location.pathname}#backup=${encoded}`;
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(backupParam))));
+        if (decoded && typeof decoded === 'object') {
+          state = Object.assign(state, decoded);
+          saveState();
+          window.history.replaceState({}, document.title, window.location.pathname);
+          showToast('Backup restaurado com sucesso!');
+          return;
+        }
+      } catch (e) {}
+    }
+
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        state = Object.assign(state, parsed);
+      } catch (e) {}
+    }
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function getMonthKey(y = currentYear, m = currentMonth) {
+    return `${y}-${String(m + 1).padStart(2, '0')}`;
+  }
+
+  function getMonthData(y = currentYear, m = currentMonth) {
+    const key = getMonthKey(y, m);
+    if (!state.months[key]) {
+      state.months[key] = {
+        goal: 15,
+        plannedDays: [],
+        logs: {},
+        notes: ''
+      };
+    }
+    return state.months[key];
+  }
+
+  function formatMinutes(totalMins) {
+    const mins = Math.round(totalMins);
+    if (mins <= 0) return '0h';
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    if (h === 0) return `${m}m`;
+    if (m === 0) return `${h}h`;
+    return `${h}h${String(m).padStart(2, '0')}`;
+  }
+
+  function changeMonth(delta) {
+    currentMonth += delta;
+    if (currentMonth < 0) {
+      currentMonth = 11;
+      currentYear--;
+    } else if (currentMonth > 11) {
+      currentMonth = 0;
+      currentYear++;
+    }
+    render();
+  }
+
+  function selectGoal(val) {
+    const data = getMonthData();
+    data.goal = val;
+    saveState();
+    render();
+  }
+
+  function openCustomGoalModal() {
+    const data = getMonthData();
+    document.getElementById('customGoalInput').value = data.goal;
+    document.getElementById('customGoalModal').classList.add('open');
+  }
+
+  function saveCustomGoal() {
+    const val = parseFloat(document.getElementById('customGoalInput').value);
+    if (val && val > 0) {
+      const data = getMonthData();
+      data.goal = val;
+      saveState();
+      closeModal('customGoalModal');
+      render();
+    }
+  }
+
+  function toggleDayPlanned(day) {
+    const data = getMonthData();
+    const idx = data.plannedDays.indexOf(day);
+    if (idx >= 0) {
+      data.plannedDays.splice(idx, 1);
+    } else {
+      data.plannedDays.push(day);
+      data.plannedDays.sort((a, b) => a - b);
+    }
+    saveState();
+    render();
+  }
+
+  function applyPreset(type) {
+    const data = getMonthData();
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    if (type === 'clearPlanned') {
+      data.plannedDays = [];
+    } else {
+      const selected = [];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dow = new Date(currentYear, currentMonth, d).getDay();
+        if (type === 'weekends' && (dow === 0 || dow === 6)) selected.push(d);
+        if (type === 'saturdays' && dow === 6) selected.push(d);
+      }
+      data.plannedDays = selected;
+    }
+    saveState();
+    render();
+  }
+
+  function openLogModal(day) {
+    isExtraDayMode = false;
+    activeLogDay = day;
+    const data = getMonthData();
+    const log = data.logs[day] || { fieldMins: 0, creditMins: 0, study: false };
+
+    document.getElementById('extraDayPickerWrap').style.display = 'none';
+    document.getElementById('logModalTitle').textContent = `Dia ${day} de ${MONTHS_PT[currentMonth]}`;
+    document.getElementById('fieldHours').value = Math.floor(log.fieldMins / 60) || '';
+    document.getElementById('fieldMins').value = (log.fieldMins % 60) || '';
+    document.getElementById('creditHours').value = Math.floor((log.creditMins || 0) / 60) || '';
+    document.getElementById('creditMins').value = ((log.creditMins || 0) % 60) || '';
+    document.getElementById('studyCheck').checked = !!log.study;
+    document.getElementById('clearLogBtn').style.display = (log.fieldMins > 0 || (log.creditMins || 0) > 0 || log.study) ? 'block' : 'none';
+
+    document.getElementById('logModal').classList.add('open');
+  }
+
+  function openExtraDayModal() {
+    isExtraDayMode = true;
+    activeLogDay = null;
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    const defaultDay = (currentYear === now.getFullYear() && currentMonth === now.getMonth()) ? now.getDate() : 1;
+
+    document.getElementById('extraDayPickerWrap').style.display = 'block';
+    const dayInput = document.getElementById('extraDayInput');
+    dayInput.max = daysInMonth;
+    dayInput.value = defaultDay;
+
+    document.getElementById('logModalTitle').textContent = 'Registrar Saída Avulsa';
+    document.getElementById('fieldHours').value = '';
+    document.getElementById('fieldMins').value = '';
+    document.getElementById('creditHours').value = '';
+    document.getElementById('creditMins').value = '';
+    document.getElementById('studyCheck').checked = false;
+    document.getElementById('clearLogBtn').style.display = 'none';
+
+    document.getElementById('logModal').classList.add('open');
+  }
+
+  function saveDayLog() {
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    let day = activeLogDay;
+    if (isExtraDayMode) {
+      day = parseInt(document.getElementById('extraDayInput').value, 10);
+      if (!day || day < 1 || day > daysInMonth) {
+        showToast('Escolha um dia válido do mês');
+        return;
+      }
+    }
+
+    const fh = parseInt(document.getElementById('fieldHours').value, 10) || 0;
+    const fm = parseInt(document.getElementById('fieldMins').value, 10) || 0;
+    const ch = parseInt(document.getElementById('creditHours').value, 10) || 0;
+    const cm = parseInt(document.getElementById('creditMins').value, 10) || 0;
+    const study = document.getElementById('studyCheck').checked;
+
+    const totalField = fh * 60 + fm;
+    const totalCredit = ch * 60 + cm;
+    const data = getMonthData();
+
+    if (totalField === 0 && totalCredit === 0 && !study) {
+      delete data.logs[day];
+    } else {
+      data.logs[day] = {
+        fieldMins: totalField,
+        creditMins: totalCredit,
+        study: study
+      };
+    }
+
+    saveState();
+    closeModal('logModal');
+    render();
+    showToast('Registro salvo!');
+  }
+
+  function clearDayLog() {
+    if (!activeLogDay) return;
+    const data = getMonthData();
+    delete data.logs[activeLogDay];
+    saveState();
+    closeModal('logModal');
+    render();
+    showToast('Registro removido');
+  }
+
+  function saveNotes() {
+    const data = getMonthData();
+    data.notes = document.getElementById('monthNotes').value;
+    saveState();
+  }
+
+  function openHeaderModal() {
+    document.getElementById('editTitleInput').value = state.title;
+    document.getElementById('editSubtitleInput').value = state.subtitle;
+    document.getElementById('headerModal').classList.add('open');
+  }
+
+  function saveHeaderSettings() {
+    const t = document.getElementById('editTitleInput').value.trim();
+    const s = document.getElementById('editSubtitleInput').value.trim();
+    if (t) state.title = t;
+    state.subtitle = s;
+    saveState();
+    closeModal('headerModal');
+    render();
+  }
+
+  function resetCurrentMonth() {
+    if (!confirm(`Deseja zerar apenas as marcações e horas de ${MONTHS_PT[currentMonth]} ${currentYear}?`)) return;
+    const key = getMonthKey();
+    const prevGoal = getMonthData().goal;
+    state.months[key] = {
+      goal: prevGoal,
+      plannedDays: [],
+      logs: {},
+      notes: ''
+    };
+    saveState();
+    render();
+    showToast('Mês zerado com sucesso');
+  }
+
+  function copyBackupLink() {
+    try {
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      const url = `${window.location.origin}${window.location.pathname}?backup=${encoded}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(() => {
           showToast('Link de backup copiado! Cole nas suas mensagens.');
-        }).catch(() => {
-          prompt('Copie este link para guardar seu backup:', url);
         });
-      } catch (e) {
-        showToast('Erro ao gerar backup');
-      }
-    }
-
-    function clearCurrentMonth() {
-      if (confirm(`Deseja zerar todas as marcações e horas apenas de ${MONTHS_PT[currentMonth]} ${currentYear}?`)) {
-        delete state.months[getMonthKey()];
-        saveState();
-        render();
-        showToast('Mês zerado');
-      }
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2400);
-    }
-
-    function render() {
-      document.getElementById('appTitle').textContent = state.title;
-      document.getElementById('appSubtitle').textContent = state.subtitle;
-      document.getElementById('monthLabel').textContent = `${MONTHS_PT[currentMonth]} ${currentYear}`;
-
-      const md = getMonthData();
-      document.getElementById('monthNotes').value = md.notes || '';
-
-      // Goal buttons highlight
-      const goalH = md.goalMins / 60;
-      document.querySelectorAll('.goal-btn').forEach(btn => {
-        const g = btn.dataset.goal;
-        const isMatch = (g === 'custom' && ![15, 30, 50].includes(goalH)) || (parseFloat(g) === goalH);
-        btn.classList.toggle('active', isMatch);
-      });
-
-      // Calculate totals
-      let totalField = 0;
-      let totalCredit = 0;
-      let studyDays = 0;
-      Object.values(md.logs).forEach(entry => {
-        totalField += entry.fieldMins || 0;
-        totalCredit += entry.creditMins || 0;
-        if (entry.study) studyDays++;
-      });
-      const totalDone = totalField + totalCredit;
-      const leftMins = Math.max(0, md.goalMins - totalDone);
-      const isDone = totalDone >= md.goalMins && md.goalMins > 0;
-
-      document.getElementById('statGoal').textContent = fmtMins(md.goalMins);
-      document.getElementById('statDone').textContent = fmtMins(totalDone);
-      document.getElementById('statDone').className = `stat-val ${isDone ? 'success' : 'primary'}`;
-      document.getElementById('statLeft').textContent = isDone ? 'Meta batida!' : fmtMins(leftMins);
-      document.getElementById('statLeft').className = `stat-val ${isDone ? 'success' : ''}`;
-
-      const pct = md.goalMins > 0 ? Math.min(100, (totalDone / md.goalMins) * 100) : 0;
-      const fill = document.getElementById('progressFill');
-      fill.style.width = `${pct}%`;
-      fill.classList.toggle('done', isDone);
-
-      document.getElementById('breakdownText').textContent = `Campo: ${fmtMins(totalField)} • Crédito: ${fmtMins(totalCredit)}`;
-      document.getElementById('studiesText').textContent = `Estudos: ${studyDays} dia(s)`;
-
-      // Reminder state
-      const rem = document.getElementById('nwReminder');
-      const remText = document.getElementById('nwReminderText');
-      rem.classList.toggle('done', isDone);
-      if (isDone) {
-        remText.innerHTML = `<strong>Meta alcançada!</strong> Lembre-se de enviar seu relatório pelo aplicativo <strong>NW Publisher</strong> no fim do mês.`;
       } else {
-        remText.innerHTML = `<strong>Lembrete de fim de mês:</strong> Ao encerrar o mês, lembre-se de enviar seu relatório pelo aplicativo <strong>NW Publisher</strong>.`;
+        prompt('Copie o link abaixo e guarde nas suas mensagens:', url);
+      }
+    } catch (e) {
+      showToast('Não foi possível gerar o backup');
+    }
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  function closeModalOnBackdrop(e, id) {
+    if (e.target.id === id) closeModal(id);
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function render() {
+    document.getElementById('appTitle').textContent = state.title;
+    document.getElementById('appSubtitle').textContent = state.subtitle;
+    document.getElementById('monthTitle').textContent = `${MONTHS_PT[currentMonth]} ${currentYear}`;
+
+    const data = getMonthData();
+
+    // Atualiza seletor de meta
+    const segBtns = document.querySelectorAll('.seg-btn');
+    let matchedPreset = false;
+    segBtns.forEach(btn => {
+      const g = btn.getAttribute('data-goal');
+      if (g !== 'custom' && Number(g) === Number(data.goal)) {
+        btn.classList.add('active');
+        matchedPreset = true;
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+    const customBtn = document.querySelector('.seg-btn[data-goal="custom"]');
+    if (!matchedPreset) {
+      customBtn.classList.add('active');
+      customBtn.textContent = `${data.goal}h`;
+    } else {
+      customBtn.textContent = 'Outra';
+    }
+
+    // Calcula totais
+    let totalFieldMins = 0;
+    let totalCreditMins = 0;
+    let studyDays = 0;
+
+    Object.values(data.logs).forEach(log => {
+      totalFieldMins += (log.fieldMins || 0);
+      totalCreditMins += (log.creditMins || 0);
+      if (log.study) studyDays++;
+    });
+
+    const totalDoneMins = totalFieldMins + totalCreditMins;
+    const goalMins = Math.round(data.goal * 60);
+    const remainingMins = Math.max(0, goalMins - totalDoneMins);
+
+    // Dias planejados ainda pendentes (sem horas registradas)
+    const pendingPlannedDays = data.plannedDays.filter(d => {
+      const l = data.logs[d];
+      return !l || ((l.fieldMins || 0) + (l.creditMins || 0) === 0);
+    });
+
+    const dailyTargetMins = (remainingMins > 0 && pendingPlannedDays.length > 0)
+      ? Math.ceil(remainingMins / pendingPlannedDays.length)
+      : 0;
+
+    // Atualiza painel de estatísticas
+    document.getElementById('statDone').textContent = formatMinutes(totalDoneMins);
+    document.getElementById('statRemaining').textContent = formatMinutes(remainingMins);
+    document.getElementById('statDaily').textContent = dailyTargetMins > 0 ? formatMinutes(dailyTargetMins) : '—';
+
+    const pct = goalMins > 0 ? Math.min(100, Math.round((totalDoneMins / goalMins) * 100)) : 0;
+    const fill = document.getElementById('progressFill');
+    fill.style.width = `${pct}%`;
+    fill.classList.toggle('done', totalDoneMins >= goalMins);
+
+    let breakdown = `${pct}% da meta (${data.goal}h)`;
+    if (totalCreditMins > 0) {
+      breakdown += ` · Campo ${formatMinutes(totalFieldMins)} + Crédito ${formatMinutes(totalCreditMins)}`;
+    }
+    document.getElementById('progressBreakdown').textContent = breakdown;
+    document.getElementById('studiesSummary').textContent = studyDays > 0
+      ? `${studyDays} ${studyDays === 1 ? 'estudo' : 'estudos'}`
+      : '';
+
+    // Lembrete NW Publisher
+    const reminderBox = document.getElementById('reminderBox');
+    const reminderText = document.getElementById('reminderText');
+    if (totalDoneMins >= goalMins) {
+      reminderBox.classList.add('done');
+      reminderText.innerHTML = 'Meta alcançada! Lembre-se de enviar seu relatório pelo aplicativo <strong>NW Publisher</strong> no fim do mês.';
+    } else {
+      reminderBox.classList.remove('done');
+      reminderText.innerHTML = 'Lembrete de fim de mês: envie seu relatório pelo aplicativo <strong>NW Publisher</strong>.';
+    }
+
+    // Renderiza Calendário
+    const grid = document.getElementById('calendarGrid');
+    grid.innerHTML = '';
+    const firstDow = new Date(currentYear, currentMonth, 1).getDay();
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+    for (let i = 0; i < firstDow; i++) {
+      const empty = document.createElement('div');
+      empty.className = 'cal-cell empty';
+      grid.appendChild(empty);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const cell = document.createElement('div');
+      cell.className = 'cal-cell';
+      const isPlanned = data.plannedDays.includes(d);
+      const log = data.logs[d];
+      const loggedMins = log ? ((log.fieldMins || 0) + (log.creditMins || 0)) : 0;
+
+      if (loggedMins > 0) {
+        cell.classList.add('completed');
+      } else if (isPlanned) {
+        cell.classList.add('planned');
       }
 
-      // Daily target calculation for remaining planned days without logs
-      const remainingPlanned = md.plannedDays.filter(d => !md.logs[d]);
-      const perDayMins = remainingPlanned.length > 0 ? Math.ceil(leftMins / remainingPlanned.length) : 0;
-
-      // Render calendar grid
-      const grid = document.getElementById('daysGrid');
-      grid.innerHTML = '';
-      const firstDow = new Date(currentYear, currentMonth, 1).getDay();
-      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-
-      for (let i = 0; i < firstDow; i++) {
-        grid.innerHTML += `<div class="day-cell empty"></div>`;
+      let subLabel = '';
+      if (loggedMins > 0) {
+        subLabel = formatMinutes(loggedMins);
+      } else if (isPlanned && dailyTargetMins > 0) {
+        subLabel = formatMinutes(dailyTargetMins);
       }
 
-      for (let d = 1; d <= daysInMonth; d++) {
-        const entry = md.logs[d];
-        const isPlanned = md.plannedDays.includes(d);
-        const loggedTotal = entry ? (entry.fieldMins + entry.creditMins) : 0;
-        let cls = 'day-cell';
-        let sub = '';
+      cell.innerHTML = `
+        ${log && log.study ? '<span class="study-dot"></span>' : ''}
+        <span class="cal-day-num">${d}</span>
+        ${subLabel ? `<span class="cal-sub">${subLabel}</span>` : ''}
+      `;
+      cell.onclick = () => toggleDayPlanned(d);
+      grid.appendChild(cell);
+    }
 
-        if (entry && (loggedTotal > 0 || entry.study)) {
-          cls += ' logged';
-          sub = loggedTotal > 0 ? fmtMins(loggedTotal) : 'Estudo';
-        } else if (isPlanned) {
-          cls += ' planned';
-          sub = perDayMins > 0 ? fmtMins(perDayMins) : 'Livre';
+    // Renderiza Lista de Dias (Planejados + Registrados)
+    const allActiveDays = Array.from(new Set([
+      ...data.plannedDays,
+      ...Object.keys(data.logs).map(Number)
+    ])).sort((a, b) => a - b);
+
+    const listEl = document.getElementById('dayList');
+    listEl.innerHTML = '';
+
+    if (allActiveDays.length === 0) {
+      listEl.innerHTML = `<p style="font-size:13px; color:var(--text-secondary); text-align:center; padding:10px 0;">Nenhum dia marcado ainda. Toque no calendário acima para montar sua programação.</p>`;
+    } else {
+      allActiveDays.forEach(d => {
+        const dowName = WEEKDAYS_SHORT[new Date(currentYear, currentMonth, d).getDay()];
+        const log = data.logs[d];
+        const loggedMins = log ? ((log.fieldMins || 0) + (log.creditMins || 0)) : 0;
+        const isDone = loggedMins > 0;
+
+        let subText = '';
+        if (isDone) {
+          subText = `Feito: ${formatMinutes(loggedMins)}`;
+          if (log.creditMins > 0) {
+            subText += ` (${formatMinutes(log.fieldMins)} campo + ${formatMinutes(log.creditMins)} créd.)`;
+          }
+        } else {
+          subText = dailyTargetMins > 0 ? `Sugestão: ${formatMinutes(dailyTargetMins)}` : 'Meta já atingida';
         }
 
-        const studyDot = entry && entry.study ? `<span class="study-dot"></span>` : '';
-        grid.innerHTML += `
-          <div class="${cls}" onclick="toggleDay(${d})">
-            ${studyDot}
-            <span class="day-num">${d}</span>
-            <span class="day-sub">${sub}</span>
-          </div>
-        `;
-      }
-
-      // Render daily log list (union of plannedDays and logged days)
-      const allDays = Array.from(new Set([...md.plannedDays, ...Object.keys(md.logs).map(Number)])).sort((a, b) => a - b);
-      const list = document.getElementById('logList');
-      if (allDays.length === 0) {
-        list.innerHTML = `<div style="font-size:13px;color:var(--muted);text-align:center;padding:12px 0">Toque nos dias do calendário acima para montar sua programação.</div>`;
-      } else {
-        list.innerHTML = allDays.map(d => {
-          const dow = WEEKDAYS_SHORT[new Date(currentYear, currentMonth, d).getDay()];
-          const entry = md.logs[d];
-          const loggedTotal = entry ? (entry.fieldMins + entry.creditMins) : 0;
-          const isLogged = entry && (loggedTotal > 0 || entry.study);
-
-          let metaStr = perDayMins > 0 ? `Sugestão: ${fmtMins(perDayMins)}` : 'Dia planejado';
-          if (isLogged) {
-            const parts = [];
-            if (entry.fieldMins > 0) parts.push(`Campo: ${fmtMins(entry.fieldMins)}`);
-            if (entry.creditMins > 0) parts.push(`Crédito: ${fmtMins(entry.creditMins)}`);
-            if (entry.study) parts.push(`Estudo 📖`);
-            metaStr = parts.join(' • ');
-          }
-
-          return `
-            <div class="log-item ${isLogged ? 'done' : ''}">
-              <div>
-                <div class="log-date">Dia ${d} (${dow})</div>
-                <div class="log-meta">${metaStr}</div>
-              </div>
-              <button class="log-btn" onclick="openLogModal(${d})">
-                ${isLogged ? 'Editar' : '+ Horas'}
-              </button>
+        const row = document.createElement('div');
+        row.className = `day-row ${isDone ? 'completed' : ''}`;
+        row.innerHTML = `
+          <div>
+            <div class="day-info-title">
+              <span>Dia ${d} · ${dowName}</span>
+              ${log && log.study ? '<span class="badge-study">Estudo</span>' : ''}
             </div>
-          `;
-        }).join('');
-      }
+            <div class="day-info-sub">${subText}</div>
+          </div>
+          <button class="log-btn" onclick="openLogModal(${d})">${isDone ? 'Editar' : '+ Horas'}</button>
+        `;
+        listEl.appendChild(row);
+      });
     }
 
-    populateTimeSelects();
-    checkInAppBrowser();
-    loadState();
-    render();
-  </script>
+    // Notas
+    document.getElementById('monthNotes').value = data.notes || '';
+  }
+
+  loadState();
+  detectInAppBrowser();
+  render();
+</script>
 </body>
 </html>
